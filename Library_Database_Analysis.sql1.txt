@@ -1,0 +1,1055 @@
+Microsoft Windows [Version 10.0.26300.9711]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\dudam>echo %USERNAME%
+dudam
+
+C:\Users\dudam>echo %USERPROFILE%
+C:\Users\dudam
+
+C:\Users\dudam>mkdir C:\Library_Dataset
+
+C:\Users\dudam>C:\Library_Dataset
+'C:\Library_Dataset' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>dir C:\Library_Dataset
+ Volume in drive C is Windows
+ Volume Serial Number is D822-BCAE
+
+ Directory of C:\Library_Dataset
+
+05-12-2026  16:34    <DIR>          .
+               0 File(s)              0 bytes
+               1 Dir(s)  38,144,335,872 bytes free
+
+C:\Users\dudam>mysql --local-infile=1 -u root -p
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE IF NOT EXISTS LibraryDB;
+Query OK, 1 row affected, 1 warning (0.02 sec)
+
+mysql>
+mysql> USE LibraryDB;
+Database changed
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_librarydb |
++---------------------+
+| tbl_book            |
+| tbl_book_authors    |
+| tbl_book_copies     |
+| tbl_book_loans      |
+| tbl_borrower        |
+| tbl_library_branch  |
+| tbl_publisher       |
++---------------------+
+7 rows in set (0.03 sec)
+
+mysql> LOAD DATA LOCAL INFILE 'C:/Library_Dataset/publisher.csv'
+    -> INTO TABLE tbl_publisher
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n'
+    -> IGNORE 1 ROWS;
+ERROR 2 (HY000): File 'C:\Library_Dataset\publisher.csv' not found (OS errno 2 - No such file or directory)
+mysql> exit;
+Bye
+
+C:\Users\dudam>dir C:\Library_Dataset
+ Volume in drive C is Windows
+ Volume Serial Number is D822-BCAE
+
+ Directory of C:\Library_Dataset
+
+05-12-2026  16:34    <DIR>          .
+               0 File(s)              0 bytes
+               1 Dir(s)  37,396,205,568 bytes free
+
+C:\Users\dudam>where /r "%USERPROFILE%" publisher.csv
+^C
+C:\Users\dudam>
+C:\Users\dudam>\
+'\' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>
+C:\Users\dudam>LOAD DATA LOCAL INFILE '"C:\Users\dudam\OneDrive\Desktop\Library_Dataset"'
+'LOAD' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>INTO TABLE tbl_publisher
+'INTO' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>FIELDS TERMINATED BY ','
+'FIELDS' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>ENCLOSED BY '"'
+'ENCLOSED' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>LINES TERMINATED BY '\r\n'
+'LINES' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>IGNORE 1 ROWS;LOAD DATA LOCAL INFILE '"C:\Users\dudam\OneDrive\Desktop\Library_Dataset"'
+'IGNORE' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>INTO TABLE tbl_publisher
+'INTO' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>FIELDS TERMINATED BY ','
+'FIELDS' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>ENCLOSED BY '"'
+'ENCLOSED' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>LINES TERMINATED BY '\r\n'
+'LINES' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>IGNORE 1 ROWS;
+'IGNORE' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>LOAD DATA LOCAL INFILE 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/publisher.csv'
+'LOAD' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>INTO TABLE tbl_publisher
+'INTO' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>FIELDS TERMINATED BY ','
+'FIELDS' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>ENCLOSED BY '"'
+'ENCLOSED' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>LINES TERMINATED BY '\r\n'
+'LINES' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>IGNORE 1 ROWS;
+'IGNORE' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\dudam>mysql --local-infile=1 -u root -p
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE IF NOT EXISTS LibraryDB;
+Query OK, 1 row affected, 1 warning (0.00 sec)
+
+mysql>
+mysql> USE LibraryDB;
+Database changed
+mysql> LOAD DATA LOCAL INFILE 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/publisher.csv'
+    -> INTO TABLE tbl_publisher
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n'
+    -> IGNORE 1 ROWS;
+Query OK, 16 rows affected (0.02 sec)
+Records: 16  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT * FROM tbl_publisher;
++---------------------------+------------------------------------------------------------------------------+--------------------------+
+| publisher_PublisherName   | publisher_PublisherAddress                                                   | publisher_PublisherPhone |
++---------------------------+------------------------------------------------------------------------------+--------------------------+
+| Alfred A. Knopf           | The Knopf Doubleday Group Domestic Rights, 1745 Broadway, New York, NY 10019 | 212-940-7390             |
+| Bantam                    | 375 Hudson Street, New York, NY 10014                                        | 212-366-2000             |
+| Bloomsbury                | Bloomsbury Publishing Inc., 1385 Broadway, 5th Floor, New York, NY 10018     | 212-419-5300             |
+| Chalto & Windus           | 375 Hudson Street, New York, NY 10014                                        | 212-366-2000             |
+| Chilton Books             | Not Available                                                                | Not Available            |
+| DAW Books                 | 375 Hudson Street, New York, NY 10014                                        | 212-366-2000             |
+| George Allen & Unwin      | 83 Alexander Ln, Crows Nest NSW 2065, Australia                              | -8466                    |
+| Harcourt Brace Jovanovich | 3 Park Ave, New York, NY 10016                                               | 212-420-5800             |
+| Harper and Row            | HarperCollins Publishers, 195 Broadway, New York, NY 10007                   | 212-207-7000             |
+| Pan Books                 | 175 Fifth Avenue, New York, NY 10010                                         | 646-307-5745             |
+| Picador USA               | 175 Fifth Avenue, New York, NY 10010                                         | 646-307-5745             |
+| Scholastic                | 557 Broadway, New York, NY 10012                                             | 800-724-6527             |
+| Shinchosa                 | Oga Bldg. 8, 2-5-4 Sarugaku-cho, Chiyoda-ku, Tokyo 101-0064 Japan            | -12006                   |
+| Signet Books              | 375 Hudson Street, New York, NY 10014                                        | 212-366-2000             |
+| Viking                    | 375 Hudson Street, New York, NY 10014                                        | 212-366-2000             |
+| W.W. Norton               | W. W. Norton & Company, Inc., 500 Fifth Avenue, New York, New York 10110     | 212-354-5500             |
++---------------------------+------------------------------------------------------------------------------+--------------------------+
+16 rows in set (0.00 sec)
+
+mysql> LOAD DATA LOCAL INFILE
+    -> 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/books.csv'
+    -> INTO TABLE tbl_book
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n'
+    -> IGNORE 1 ROWS
+    -> (book_BookID, book_Title, book_PublisherName);
+Query OK, 20 rows affected (0.03 sec)
+Records: 20  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT * FROM tbl_book;
++-------------+-------------------------------------------------+---------------------------+
+| book_BookID | book_Title                                      | book_PublisherName        |
++-------------+-------------------------------------------------+---------------------------+
+|           1 | The Name of the Wind                            | DAW Books                 |
+|           2 | It                                              | Viking                    |
+|           3 | The Green Mile                                  | Signet Books              |
+|           4 | Dune                                            | Chilton Books             |
+|           5 | The Hobbit                                      | George Allen & Unwin      |
+|           6 | Eragon                                          | Alfred A. Knopf           |
+|           7 | A Wise Mans Fear                                | DAW Books                 |
+|           8 | Harry Potter and the Philosophers Stone         | Bloomsbury                |
+|           9 | Hard Boiled Wonderland and The End of the World | Shinchosa                 |
+|          10 | The Giving Tree                                 | Harper and Row            |
+|          11 | The Hitchhikers Guide to the Galaxy             | Pan Books                 |
+|          12 | Brave New World                                 | Chalto & Windus           |
+|          13 | The Princess Bride                              | Harcourt Brace Jovanovich |
+|          14 | Fight Club                                      | W.W. Norton               |
+|          15 | Holes                                           | Scholastic                |
+|          16 | Harry Potter and the Chamber of Secrets         | Bloomsbury                |
+|          17 | Harry Potter and the Prisoner of Azkaban        | Bloomsbury                |
+|          18 | The Fellowship of the Ring                      | George Allen & Unwin      |
+|          19 | A Game of Thrones                               | Bantam                    |
+|          20 | The Lost Tribe                                  | Picador USA               |
++-------------+-------------------------------------------------+---------------------------+
+20 rows in set (0.00 sec)
+
+mysql> LOAD DATA LOCAL INFILE
+    -> 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/authors.csv'
+    -> INTO TABLE tbl_book_authors
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n'
+    -> IGNORE 1 ROWS
+    -> (book_authors_BookID, book_authors_AuthorName);
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> LOAD DATA LOCAL INFILE
+    -> 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/library branch.csv'
+    -> INTO TABLE tbl_library_branch
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n'
+    -> IGNORE 1 ROWS
+    -> (library_branch_BranchName, library_branch_BranchAddress);
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT * FROM tbl_library_branch;
++-------------------------+---------------------------+------------------------------+
+| library_branch_BranchID | library_branch_BranchName | library_branch_BranchAddress |
++-------------------------+---------------------------+------------------------------+
+|                       1 | Sharpstown                | 32 Corner Road               |
+|                       2 | Central                   | 491 3rd Street               |
+|                       3 | Saline                    | 40 State Street              |
+|                       4 | Ann Arbor                 | 101 South University         |
++-------------------------+---------------------------+------------------------------+
+4 rows in set (0.00 sec)
+
+mysql> LOAD DATA LOCAL INFILE
+    -> 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/book copies.csv'
+    -> INTO TABLE tbl_book_copies
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n'
+    -> IGNORE 1 ROWS
+    -> (book_copies_BookID, book_copies_BranchID, book_copies_No_Of_Copies);
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT * FROM tbl_book_copies;
+Empty set (0.00 sec)
+
+mysql> LOAD DATA LOCAL INFILE
+    -> 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/borrower.csv'
+    -> INTO TABLE tbl_borrower
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n'
+    -> IGNORE 1 ROWS;
+Query OK, 8 rows affected (0.02 sec)
+Records: 8  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT * FROM tbl_borrower;
++-----------------+-----------------------+----------------------------------------+------------------------+
+| borrower_CardNo | borrower_BorrowerName | borrower_BorrowerAddress               | borrower_BorrowerPhone |
++-----------------+-----------------------+----------------------------------------+------------------------+
+|             100 | Joe Smith             | 1321 4th Street, New York, NY 10014    | 212-312-1234           |
+|             101 | Jane Smith            | 1321 4th Street, New York, NY 10014    | 212-931-4124           |
+|             102 | Tom Li                | 981 Main Street, Ann Arbor, MI 48104   | 734-902-7455           |
+|             103 | Angela Thompson       | 2212 Green Avenue, Ann Arbor, MI 48104 | 313-591-2122           |
+|             104 | Harry Emnace          | 121 Park Drive, Ann Arbor, MI 48104    | 412-512-5522           |
+|             105 | Tom Haverford         | 23 75th Street, New York, NY 10014     | 212-631-3418           |
+|             106 | Haley Jackson         | 231 52nd Avenue New York, NY 10014     | 212-419-9935           |
+|             107 | Michael Horford       | 653 Glen Avenue, Ann Arbor, MI 48104   | 734-998-1513           |
++-----------------+-----------------------+----------------------------------------+------------------------+
+8 rows in set (0.00 sec)
+
+mysql> LOAD DATA LOCAL INFILE
+    -> 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/book loans.csv'
+    -> INTO TABLE tbl_book_loans
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n'
+    -> IGNORE 1 ROWS
+    -> (book_loans_BookID, book_loans_BranchID, book_loans_CardNo, book_loans_DateOut, book_loans_DueDate);
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT * FROM tbl_book_loans;
+Empty set (0.00 sec)
+
+mysql> USE LibraryDB;
+Database changed
+mysql>
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_librarydb |
++---------------------+
+| tbl_book            |
+| tbl_book_authors    |
+| tbl_book_copies     |
+| tbl_book_loans      |
+| tbl_borrower        |
+| tbl_library_branch  |
+| tbl_publisher       |
++---------------------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_publisher;
++----------+
+| COUNT(*) |
++----------+
+|       16 |
++----------+
+1 row in set (0.02 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_book;
++----------+
+| COUNT(*) |
++----------+
+|       20 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_book_authors;
++----------+
+| COUNT(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_library_branch;
++----------+
+| COUNT(*) |
++----------+
+|        4 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_book_copies;
++----------+
+| COUNT(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_borrower;
++----------+
+| COUNT(*) |
++----------+
+|        8 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_book_loans;
++----------+
+| COUNT(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(bc.book_copies_No_Of_Copies) AS Total_Copies
+    -> FROM tbl_book_copies bc
+    -> JOIN tbl_book b
+    -> ON bc.book_copies_BookID = b.book_BookID
+    -> JOIN tbl_library_branch lb
+    -> ON bc.book_copies_BranchID = lb.library_branch_BranchID
+    -> WHERE b.book_Title = 'The Lost Tribe'
+    -> AND lb.library_branch_BranchName = 'Sharpstown';
++--------------+
+| Total_Copies |
++--------------+
+|         NULL |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+    -> lb.library_branch_BranchName,
+    -> COALESCE(SUM(bc.book_copies_No_Of_Copies),0) AS Total_Copies
+    -> FROM tbl_library_branch lb
+    -> LEFT JOIN tbl_book_copies bc
+    -> ON lb.library_branch_BranchID = bc.book_copies_BranchID
+    -> LEFT JOIN tbl_book b
+    -> ON bc.book_copies_BookID = b.book_BookID
+    -> AND b.book_Title = 'The Lost Tribe'
+    -> GROUP BY lb.library_branch_BranchID,
+    -> lb.library_branch_BranchName;
++---------------------------+--------------+
+| library_branch_BranchName | Total_Copies |
++---------------------------+--------------+
+| Sharpstown                |            0 |
+| Central                   |            0 |
+| Saline                    |            0 |
+| Ann Arbor                 |            0 |
++---------------------------+--------------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT br.borrower_BorrowerName
+    -> FROM tbl_borrower br
+    -> LEFT JOIN tbl_book_loans bl
+    -> ON br.borrower_CardNo = bl.book_loans_CardNo
+    -> WHERE bl.book_loans_CardNo IS NULL;
++-----------------------+
+| borrower_BorrowerName |
++-----------------------+
+| Joe Smith             |
+| Jane Smith            |
+| Tom Li                |
+| Angela Thompson       |
+| Harry Emnace          |
+| Tom Haverford         |
+| Haley Jackson         |
+| Michael Horford       |
++-----------------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT
+    -> b.book_Title,
+    -> br.borrower_BorrowerName,
+    -> br.borrower_BorrowerAddress
+    -> FROM tbl_book_loans bl
+    -> JOIN tbl_book b
+    -> ON bl.book_loans_BookID = b.book_BookID
+    -> JOIN tbl_borrower br
+    -> ON bl.book_loans_CardNo = br.borrower_CardNo
+    -> JOIN tbl_library_branch lb
+    -> ON bl.book_loans_BranchID = lb.library_branch_BranchID
+    -> WHERE lb.library_branch_BranchName = 'Sharpstown'
+    -> AND bl.book_loans_DueDate = '2018-02-03';
+Empty set (0.00 sec)
+
+mysql> SELECT
+    -> lb.library_branch_BranchName,
+    -> COUNT(bl.book_loans_LoansID) AS Total_Books_Loaned
+    -> FROM tbl_library_branch lb
+    -> LEFT JOIN tbl_book_loans bl
+    -> ON lb.library_branch_BranchID = bl.book_loans_BranchID
+    -> GROUP BY lb.library_branch_BranchID,
+    -> lb.library_branch_BranchName;
++---------------------------+--------------------+
+| library_branch_BranchName | Total_Books_Loaned |
++---------------------------+--------------------+
+| Sharpstown                |                  0 |
+| Central                   |                  0 |
+| Saline                    |                  0 |
+| Ann Arbor                 |                  0 |
++---------------------------+--------------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT
+    -> br.borrower_BorrowerName,
+    -> br.borrower_BorrowerAddress,
+    -> COUNT(bl.book_loans_LoansID) AS Total_Books
+    -> FROM tbl_borrower br
+    -> JOIN tbl_book_loans bl
+    -> ON br.borrower_CardNo = bl.book_loans_CardNo
+    -> GROUP BY
+    -> br.borrower_CardNo,
+    -> br.borrower_BorrowerName,
+    -> br.borrower_BorrowerAddress
+    -> HAVING COUNT(bl.book_loans_LoansID) > 5;
+Empty set (0.00 sec)
+
+mysql> SELECT
+    -> b.book_Title,
+    -> SUM(bc.book_copies_No_Of_Copies) AS Total_Copies
+    -> FROM tbl_book b
+    -> JOIN tbl_book_authors ba
+    -> ON b.book_BookID = ba.book_authors_BookID
+    -> JOIN tbl_book_copies bc
+    -> ON b.book_BookID = bc.book_copies_BookID
+    -> JOIN tbl_library_branch lb
+    -> ON bc.book_copies_BranchID = lb.library_branch_BranchID
+    -> WHERE ba.book_authors_AuthorName = 'Stephen King'
+    -> AND lb.library_branch_BranchName = 'Central'
+    -> GROUP BY b.book_BookID, b.book_Title;
+Empty set (0.00 sec)
+
+mysql> ^A^C
+mysql> ^C
+mysql> ^C
+mysql> ^C
+mysql> ^C
+mysql> ^C
+mysql> ^C
+mysql> ^C
+mysql> ^C
+mysql> ^C
+mysql> ^C
+mysql> SOURCE C:/Users/dudam/OneDrive/Desktop/Library_Database_Analysis.sql;
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\L'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\L'.
+ERROR:
+Unknown command '\L'.
+ERROR:
+Unknown command '\U'.
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'Microsoft Windows [Version 10.0.26300.9711]
+(c) Microsoft Corporation. All right' at line 1
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\L'.
+ERROR:
+Unknown command '\L'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+DELIMITER cannot contain a backslash character
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR:
+Unknown command '\U'.
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.
+Your MySQL connection id is 11
+Server version: 8.0.40 MySQL Community Server -' at line 1
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.
+Your MySQL connection id is 12
+Server version: 8.0.40 MySQL Community Server -' at line 1
+mysql> exit;
+    ->
+    -> ^C
+mysql> exit;
+    -> notepad "C:\Users\dudam\OneDrive\Desktop\Library_Dataset\authors.csv"
+    -> ^C
+mysql> exit
+Bye
+
+C:\Users\dudam>notepad "C:\Users\dudam\OneDrive\Desktop\Library_Dataset\authors.csv"
+
+C:\Users\dudam>notepad "C:\Users\dudam\OneDrive\Desktop\Library_Dataset\authors.csv"
+
+C:\Users\dudam>notepad "C:\Users\dudam\OneDrive\Desktop\Library_Dataset\authors.csv"
+
+C:\Users\dudam>mysql --local-infile=1 -u root -p
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 13
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE LibraryDB;
+Database changed
+mysql> LOAD DATA LOCAL INFILE 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/authors.csv'
+    -> INTO TABLE tbl_book_authors
+    -> FIELDS TERMINATED BY ','
+    -> LINES TERMINATED BY '\n'
+    -> IGNORE 1 ROWS
+    -> (book_authors_BookID, book_authors_AuthorName);
+Query OK, 20 rows affected (0.04 sec)
+Records: 20  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT COUNT(*) FROM tbl_book_authors;
++----------+
+| COUNT(*) |
++----------+
+|       20 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM tbl_book_authors;
++-----------------------+---------------------+-------------------------+
+| book_authors_AuthorID | book_authors_BookID | book_authors_AuthorName |
++-----------------------+---------------------+-------------------------+
+|                     1 |                   1 | Patrick Rothfuss        |
+|                     2 |                   2 | Stephen King            |
+|                     3 |                   3 | Stephen King            |
+|                     4 |                   4 | Frank Herbert           |
+|                     5 |                   5 | J.R.R. Tolkien          |
+|                     6 |                   6 | Christopher Paolini     |
+|                     7 |                   6 | Patrick Rothfuss        |
+|                     8 |                   8 | J.K. Rowling            |
+|                     9 |                   9 | Haruki Murakami         |
+|                    10 |                  10 | Shel Silverstein        |
+|                    11 |                  11 | Douglas Adams           |
+|                    12 |                  12 | Aldous Huxley           |
+|                    13 |                  13 | William Goldman         |
+|                    14 |                  14 | Chuck Palahniuk         |
+|                    15 |                  15 | Louis Sachar            |
+|                    16 |                  16 | J.K. Rowling            |
+|                    17 |                  17 | J.K. Rowling            |
+|                    18 |                  18 | J.R.R. Tolkien          |
+|                    19 |                  19 | George R.R. Martin      |
+|                    20 |                  20 | Mark Lee                |
++-----------------------+---------------------+-------------------------+
+20 rows in set (0.00 sec)
+
+mysql> exit;
+Bye
+
+C:\Users\dudam>notepad "C:\Users\dudam\OneDrive\Desktop\Library_Dataset\book copies.csv"
+
+C:\Users\dudam>mysql --local-infile=1 -u root -p
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE LibraryDB;
+Database changed
+mysql> LOAD DATA LOCAL INFILE 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/book copies.csv'
+    -> INTO TABLE tbl_book_copies
+    -> FIELDS TERMINATED BY ','
+    -> LINES TERMINATED BY '\n'
+    -> IGNORE 1 ROWS
+    -> (book_copies_BookID, book_copies_BranchID, book_copies_No_Of_Copies);
+Query OK, 80 rows affected (0.01 sec)
+Records: 80  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT COUNT(*) FROM tbl_book_copies;
++----------+
+| COUNT(*) |
++----------+
+|       80 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM tbl_book_copies;
++----------------------+--------------------+----------------------+--------------------------+
+| book_copies_CopiesID | book_copies_BookID | book_copies_BranchID | book_copies_No_Of_Copies |
++----------------------+--------------------+----------------------+--------------------------+
+|                    1 |                  1 |                    1 |                        5 |
+|                    2 |                  2 |                    1 |                        5 |
+|                    3 |                  3 |                    1 |                        5 |
+|                    4 |                  4 |                    1 |                        5 |
+|                    5 |                  5 |                    1 |                        5 |
+|                    6 |                  6 |                    1 |                        5 |
+|                    7 |                  7 |                    1 |                        5 |
+|                    8 |                  8 |                    1 |                        5 |
+|                    9 |                  9 |                    1 |                        5 |
+|                   10 |                 10 |                    1 |                        5 |
+|                   11 |                 11 |                    1 |                        5 |
+|                   12 |                 12 |                    1 |                        5 |
+|                   13 |                 13 |                    1 |                        5 |
+|                   14 |                 14 |                    1 |                        5 |
+|                   15 |                 15 |                    1 |                        5 |
+|                   16 |                 16 |                    1 |                        5 |
+|                   17 |                 17 |                    1 |                        5 |
+|                   18 |                 18 |                    1 |                        5 |
+|                   19 |                 19 |                    1 |                        5 |
+|                   20 |                 20 |                    1 |                        5 |
+|                   21 |                  1 |                    2 |                        5 |
+|                   22 |                  2 |                    2 |                        5 |
+|                   23 |                  3 |                    2 |                        5 |
+|                   24 |                  4 |                    2 |                        5 |
+|                   25 |                  5 |                    2 |                        5 |
+|                   26 |                  6 |                    2 |                        5 |
+|                   27 |                  7 |                    2 |                        5 |
+|                   28 |                  8 |                    2 |                        5 |
+|                   29 |                  9 |                    2 |                        5 |
+|                   30 |                 10 |                    2 |                        5 |
+|                   31 |                 11 |                    2 |                        5 |
+|                   32 |                 12 |                    2 |                        5 |
+|                   33 |                 13 |                    2 |                        5 |
+|                   34 |                 14 |                    2 |                        5 |
+|                   35 |                 15 |                    2 |                        5 |
+|                   36 |                 16 |                    2 |                        5 |
+|                   37 |                 17 |                    2 |                        5 |
+|                   38 |                 18 |                    2 |                        5 |
+|                   39 |                 19 |                    2 |                        5 |
+|                   40 |                 20 |                    2 |                        5 |
+|                   41 |                  1 |                    3 |                        5 |
+|                   42 |                  2 |                    3 |                        5 |
+|                   43 |                  3 |                    3 |                        5 |
+|                   44 |                  4 |                    3 |                        5 |
+|                   45 |                  5 |                    3 |                        5 |
+|                   46 |                  6 |                    3 |                        5 |
+|                   47 |                  7 |                    3 |                        5 |
+|                   48 |                  8 |                    3 |                        5 |
+|                   49 |                  9 |                    3 |                        5 |
+|                   50 |                 10 |                    3 |                        5 |
+|                   51 |                 11 |                    3 |                        5 |
+|                   52 |                 12 |                    3 |                        5 |
+|                   53 |                 13 |                    3 |                        5 |
+|                   54 |                 14 |                    3 |                        5 |
+|                   55 |                 15 |                    3 |                        5 |
+|                   56 |                 16 |                    3 |                        5 |
+|                   57 |                 17 |                    3 |                        5 |
+|                   58 |                 18 |                    3 |                        5 |
+|                   59 |                 19 |                    3 |                        5 |
+|                   60 |                 20 |                    3 |                        5 |
+|                   61 |                  1 |                    4 |                        5 |
+|                   62 |                  2 |                    4 |                        5 |
+|                   63 |                  3 |                    4 |                        5 |
+|                   64 |                  4 |                    4 |                        5 |
+|                   65 |                  5 |                    4 |                        5 |
+|                   66 |                  6 |                    4 |                        5 |
+|                   67 |                  7 |                    4 |                        5 |
+|                   68 |                  8 |                    4 |                        5 |
+|                   69 |                  9 |                    4 |                        5 |
+|                   70 |                 10 |                    4 |                        5 |
+|                   71 |                 11 |                    4 |                        5 |
+|                   72 |                 12 |                    4 |                        5 |
+|                   73 |                 13 |                    4 |                        5 |
+|                   74 |                 14 |                    4 |                        5 |
+|                   75 |                 15 |                    4 |                        5 |
+|                   76 |                 16 |                    4 |                        5 |
+|                   77 |                 17 |                    4 |                        5 |
+|                   78 |                 18 |                    4 |                        5 |
+|                   79 |                 19 |                    4 |                        5 |
+|                   80 |                 20 |                    4 |                        5 |
++----------------------+--------------------+----------------------+--------------------------+
+80 rows in set (0.00 sec)
+
+mysql> exit
+Bye
+
+C:\Users\dudam>notepad "C:\Users\dudam\OneDrive\Desktop\Library_Dataset\book loans.csv"
+
+C:\Users\dudam>mysql --local-infile=1 -u root -p
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 15
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE LibraryDB;
+Database changed
+mysql> LOAD DATA LOCAL INFILE 'C:/Users/dudam/OneDrive/Desktop/Library_Dataset/book loans.csv'
+    -> INTO TABLE tbl_book_loans
+    -> FIELDS TERMINATED BY ','
+    -> LINES TERMINATED BY '\n'
+    -> IGNORE 1 ROWS
+    -> (book_loans_BookID, book_loans_BranchID, book_loans_CardNo,
+    ->  @dateout, @duedate)
+    -> SET
+    -> book_loans_DateOut = STR_TO_DATE(@dateout, '%c/%e/%y'),
+    -> book_loans_DueDate = STR_TO_DATE(@duedate, '%c/%e/%y');
+Query OK, 51 rows affected (0.01 sec)
+Records: 51  Deleted: 0  Skipped: 0  Warnings: 0
+
+mysql> SELECT COUNT(*) FROM tbl_book_loans;
++----------+
+| COUNT(*) |
++----------+
+|       51 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM tbl_book_loans;
++--------------------+-------------------+---------------------+-------------------+--------------------+--------------------+
+| book_loans_LoansID | book_loans_BookID | book_loans_BranchID | book_loans_CardNo | book_loans_DateOut | book_loans_DueDate |
++--------------------+-------------------+---------------------+-------------------+--------------------+--------------------+
+|                  1 |                 1 |                   1 |               100 | 2018-01-01         | 2018-02-02         |
+|                  2 |                 2 |                   1 |               100 | 2018-01-01         | 2018-02-02         |
+|                  3 |                 3 |                   1 |               100 | 2018-01-01         | 2018-02-02         |
+|                  4 |                 4 |                   1 |               100 | 2018-01-01         | 2018-02-02         |
+|                  5 |                 5 |                   1 |               102 | 2018-01-03         | 2018-02-03         |
+|                  6 |                 6 |                   1 |               102 | 2018-01-03         | 2018-02-03         |
+|                  7 |                 7 |                   1 |               102 | 2018-01-03         | 2018-02-03         |
+|                  8 |                 8 |                   1 |               102 | 2018-01-03         | 2018-02-03         |
+|                  9 |                 9 |                   1 |               102 | 2018-01-03         | 2018-02-03         |
+|                 10 |                11 |                   1 |               102 | 2018-01-03         | 2018-02-03         |
+|                 11 |                12 |                   2 |               105 | 2017-12-12         | 2018-01-12         |
+|                 12 |                10 |                   2 |               105 | 2017-12-12         | 2017-01-12         |
+|                 13 |                20 |                   2 |               105 | 2018-02-03         | 2018-03-03         |
+|                 14 |                18 |                   2 |               105 | 2018-01-05         | 2018-02-05         |
+|                 15 |                19 |                   2 |               105 | 2018-01-05         | 2018-02-05         |
+|                 16 |                19 |                   2 |               100 | 2018-01-03         | 2018-02-03         |
+|                 17 |                11 |                   2 |               106 | 2018-01-07         | 2018-02-07         |
+|                 18 |                 1 |                   2 |               106 | 2018-01-07         | 2018-02-07         |
+|                 19 |                 2 |                   2 |               100 | 2018-01-07         | 2018-02-07         |
+|                 20 |                 3 |                   2 |               100 | 2018-01-07         | 2018-02-07         |
+|                 21 |                 5 |                   2 |               105 | 2017-12-12         | 2018-01-12         |
+|                 22 |                 4 |                   3 |               103 | 2018-01-09         | 2018-02-09         |
+|                 23 |                 7 |                   3 |               102 | 2018-01-03         | 2018-02-03         |
+|                 24 |                17 |                   3 |               102 | 2018-01-03         | 2018-02-03         |
+|                 25 |                16 |                   3 |               104 | 2018-01-03         | 2018-02-03         |
+|                 26 |                15 |                   3 |               104 | 2018-01-03         | 2018-02-03         |
+|                 27 |                15 |                   3 |               107 | 2018-01-03         | 2018-02-03         |
+|                 28 |                14 |                   3 |               104 | 2018-01-03         | 2018-02-03         |
+|                 29 |                13 |                   3 |               107 | 2018-01-03         | 2018-02-03         |
+|                 30 |                13 |                   3 |               102 | 2018-01-03         | 2018-02-03         |
+|                 31 |                19 |                   3 |               102 | 2017-12-12         | 2018-01-12         |
+|                 32 |                20 |                   4 |               103 | 2018-01-03         | 2018-02-03         |
+|                 33 |                 1 |                   4 |               102 | 2018-01-12         | 2018-02-12         |
+|                 34 |                 3 |                   4 |               107 | 2018-01-03         | 2018-02-03         |
+|                 35 |                18 |                   4 |               107 | 2018-01-03         | 2018-02-03         |
+|                 36 |                12 |                   4 |               102 | 2018-01-04         | 2018-02-04         |
+|                 37 |                11 |                   4 |               103 | 2018-01-15         | 2018-02-15         |
+|                 38 |                 9 |                   4 |               103 | 2018-01-15         | 2018-02-15         |
+|                 39 |                 7 |                   4 |               107 | 2018-01-01         | 2018-02-02         |
+|                 40 |                 4 |                   4 |               103 | 2018-01-01         | 2018-02-02         |
+|                 41 |                 1 |                   4 |               103 | 2017-02-02         | 2018-03-02         |
+|                 42 |                20 |                   4 |               103 | 2018-01-03         | 2018-02-03         |
+|                 43 |                 1 |                   4 |               102 | 2018-01-12         | 2018-02-12         |
+|                 44 |                 3 |                   4 |               107 | 2018-01-13         | 2018-02-13         |
+|                 45 |                18 |                   4 |               107 | 2018-01-13         | 2018-02-13         |
+|                 46 |                12 |                   4 |               102 | 2018-01-14         | 2018-02-14         |
+|                 47 |                11 |                   4 |               103 | 2018-01-15         | 2018-02-15         |
+|                 48 |                 9 |                   4 |               103 | 2018-01-15         | 2018-02-15         |
+|                 49 |                 7 |                   4 |               107 | 2018-01-19         | 2018-02-19         |
+|                 50 |                 4 |                   4 |               103 | 2018-01-19         | 2018-02-19         |
+|                 51 |                 1 |                   4 |               103 | 2018-01-22         | 2018-02-22         |
++--------------------+-------------------+---------------------+-------------------+--------------------+--------------------+
+51 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_publisher;
++----------+
+| COUNT(*) |
++----------+
+|       16 |
++----------+
+1 row in set (0.03 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_book;
++----------+
+| COUNT(*) |
++----------+
+|       20 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_book_authors;
++----------+
+| COUNT(*) |
++----------+
+|       20 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_library_branch;
++----------+
+| COUNT(*) |
++----------+
+|        4 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_book_copies;
++----------+
+| COUNT(*) |
++----------+
+|       80 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_borrower;
++----------+
+| COUNT(*) |
++----------+
+|        8 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM tbl_book_loans;
++----------+
+| COUNT(*) |
++----------+
+|       51 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+    ->     b.book_Title,
+    ->     lb.branch_BranchName,
+    ->     SUM(bc.book_copies_No_Of_Copies) AS No_Of_Copies
+    -> FROM tbl_book b
+    -> JOIN tbl_book_copies bc
+    ->     ON b.book_BookID = bc.book_copies_BookID
+    -> JOIN tbl_library_branch lb
+    ->     ON bc.book_copies_BranchID = lb.branch_BranchID
+    -> WHERE b.book_Title = 'The Lost Tribe'
+    -> AND lb.branch_BranchName = 'Sharpstown'
+    -> GROUP BY b.book_Title, lb.branch_BranchName;
+ERROR 1054 (42S22): Unknown column 'lb.branch_BranchName' in 'field list'
+mysql> DESCRIBE tbl_library_branch;
++------------------------------+--------------+------+-----+---------+----------------+
+| Field                        | Type         | Null | Key | Default | Extra          |
++------------------------------+--------------+------+-----+---------+----------------+
+| library_branch_BranchID      | int          | NO   | PRI | NULL    | auto_increment |
+| library_branch_BranchName    | varchar(255) | YES  |     | NULL    |                |
+| library_branch_BranchAddress | text         | YES  |     | NULL    |                |
++------------------------------+--------------+------+-----+---------+----------------+
+3 rows in set (0.06 sec)
+
+mysql> SELECT
+    ->     b.book_Title,
+    ->     lb.library_branch_BranchName,
+    ->     SUM(bc.book_copies_No_Of_Copies) AS No_Of_Copies
+    -> FROM tbl_book b
+    -> JOIN tbl_book_copies bc
+    ->     ON b.book_BookID = bc.book_copies_BookID
+    -> JOIN tbl_library_branch lb
+    ->     ON bc.book_copies_BranchID = lb.library_branch_BranchID
+    -> WHERE b.book_Title = 'The Lost Tribe'
+    -> AND lb.library_branch_BranchName = 'Sharpstown'
+    -> GROUP BY b.book_Title, lb.library_branch_BranchName;
++----------------+---------------------------+--------------+
+| book_Title     | library_branch_BranchName | No_Of_Copies |
++----------------+---------------------------+--------------+
+| The Lost Tribe | Sharpstown                |            5 |
++----------------+---------------------------+--------------+
+1 row in set (0.01 sec)
+
+mysql> DESCRIBE tbl_book;
++--------------------+--------------+------+-----+---------+-------+
+| Field              | Type         | Null | Key | Default | Extra |
++--------------------+--------------+------+-----+---------+-------+
+| book_BookID        | int          | NO   | PRI | NULL    |       |
+| book_Title         | varchar(255) | YES  |     | NULL    |       |
+| book_PublisherName | varchar(255) | YES  | MUL | NULL    |       |
++--------------------+--------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_book_authors;
++-------------------------+--------------+------+-----+---------+----------------+
+| Field                   | Type         | Null | Key | Default | Extra          |
++-------------------------+--------------+------+-----+---------+----------------+
+| book_authors_AuthorID   | int          | NO   | PRI | NULL    | auto_increment |
+| book_authors_BookID     | int          | YES  | MUL | NULL    |                |
+| book_authors_AuthorName | varchar(255) | YES  |     | NULL    |                |
++-------------------------+--------------+------+-----+---------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_book_copies;
++--------------------------+------+------+-----+---------+----------------+
+| Field                    | Type | Null | Key | Default | Extra          |
++--------------------------+------+------+-----+---------+----------------+
+| book_copies_CopiesID     | int  | NO   | PRI | NULL    | auto_increment |
+| book_copies_BookID       | int  | YES  | MUL | NULL    |                |
+| book_copies_BranchID     | int  | YES  | MUL | NULL    |                |
+| book_copies_No_Of_Copies | int  | YES  |     | NULL    |                |
++--------------------------+------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_borrower;
++--------------------------+--------------+------+-----+---------+-------+
+| Field                    | Type         | Null | Key | Default | Extra |
++--------------------------+--------------+------+-----+---------+-------+
+| borrower_CardNo          | int          | NO   | PRI | NULL    |       |
+| borrower_BorrowerName    | varchar(255) | YES  |     | NULL    |       |
+| borrower_BorrowerAddress | text         | YES  |     | NULL    |       |
+| borrower_BorrowerPhone   | varchar(15)  | YES  |     | NULL    |       |
++--------------------------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_book_loans;
++---------------------+------+------+-----+---------+----------------+
+| Field               | Type | Null | Key | Default | Extra          |
++---------------------+------+------+-----+---------+----------------+
+| book_loans_LoansID  | int  | NO   | PRI | NULL    | auto_increment |
+| book_loans_BookID   | int  | YES  | MUL | NULL    |                |
+| book_loans_BranchID | int  | YES  | MUL | NULL    |                |
+| book_loans_CardNo   | int  | YES  | MUL | NULL    |                |
+| book_loans_DateOut  | date | YES  |     | NULL    |                |
+| book_loans_DueDate  | date | YES  |     | NULL    |                |
++---------------------+------+------+-----+---------+----------------+
+6 rows in set (0.00 sec)
+
+mysql>
