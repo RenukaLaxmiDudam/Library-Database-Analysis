@@ -1,0 +1,422 @@
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 23
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> -- =====================================================================
+mysql> -- LIBRARY DATABASE ANALYSIS  (MySQL 8.0+)
+mysql> -- Presented by: Dudam Renuka Laxmi, B.Tech CSE (AI & ML)
+mysql> -- DRAFT: the data import section is pending the dataset files.
+mysql> -- =====================================================================
+mysql>
+mysql> -- 1. DATABASE CREATION
+mysql> CREATE DATABASE IF NOT EXISTS LibraryDB;
+Query OK, 1 row affected, 1 warning (0.01 sec)
+
+mysql> USE LibraryDB;
+Database changed
+mysql>
+mysql> -- 2. TABLES (parent tables are created before child tables)
+mysql> -- PRIMARY KEY: uniquely identifies each row.
+mysql> -- FOREIGN KEY: a value that must already exist in the parent table.
+mysql>
+mysql> -- Parent: publishers
+mysql> CREATE TABLE tbl_publisher (
+    ->     publisher_PublisherName    VARCHAR(255) PRIMARY KEY,
+    ->     publisher_PublisherAddress TEXT,
+    ->     publisher_PublisherPhone   VARCHAR(15)
+    -> );
+ERROR 1050 (42S01): Table 'tbl_publisher' already exists
+mysql>
+mysql> -- Each book belongs to one publisher
+mysql> CREATE TABLE tbl_book (
+    ->     book_BookID        INT PRIMARY KEY,
+    ->     book_Title         VARCHAR(255),
+    ->     book_PublisherName VARCHAR(255),
+    ->     FOREIGN KEY (book_PublisherName)
+    ->         REFERENCES tbl_publisher(publisher_PublisherName)
+    -> );
+ERROR 1050 (42S01): Table 'tbl_book' already exists
+mysql>
+mysql> -- A book can have one or more authors
+mysql> CREATE TABLE tbl_book_authors (
+    ->     book_authors_AuthorID   INT AUTO_INCREMENT PRIMARY KEY,
+    ->     book_authors_BookID     INT,
+    ->     book_authors_AuthorName VARCHAR(255),
+    ->     FOREIGN KEY (book_authors_BookID) REFERENCES tbl_book(book_BookID)
+    -> );
+ERROR 1050 (42S01): Table 'tbl_book_authors' already exists
+mysql>
+mysql> -- Parent: library branches
+mysql> CREATE TABLE tbl_library_branch (
+    ->     library_branch_BranchID      INT AUTO_INCREMENT PRIMARY KEY,
+    ->     library_branch_BranchName    VARCHAR(255),
+    ->     library_branch_BranchAddress TEXT
+    -> );
+ERROR 1050 (42S01): Table 'tbl_library_branch' already exists
+mysql>
+mysql> -- Number of copies of each book held at each branch
+mysql> CREATE TABLE tbl_book_copies (
+    ->     book_copies_CopiesID     INT AUTO_INCREMENT PRIMARY KEY,
+    ->     book_copies_BookID       INT,
+    ->     book_copies_BranchID     INT,
+    ->     book_copies_No_Of_Copies INT,
+    ->     FOREIGN KEY (book_copies_BookID) REFERENCES tbl_book(book_BookID),
+    ->     FOREIGN KEY (book_copies_BranchID)
+    ->         REFERENCES tbl_library_branch(library_branch_BranchID)
+    -> );
+ERROR 1050 (42S01): Table 'tbl_book_copies' already exists
+mysql>
+mysql> -- Parent: borrowers
+mysql> CREATE TABLE tbl_borrower (
+    ->     borrower_CardNo       INT PRIMARY KEY,
+    ->     borrower_BorrowerName VARCHAR(255),
+    ->     borrower_BorrowerAddress TEXT,
+    ->     borrower_BorrowerPhone   VARCHAR(15)
+    -> );
+ERROR 1050 (42S01): Table 'tbl_borrower' already exists
+mysql>
+mysql> -- Loans connect a book, a branch and a borrower
+mysql> CREATE TABLE tbl_book_loans (
+    ->     book_loans_LoansID  INT AUTO_INCREMENT PRIMARY KEY,
+    ->     book_loans_BookID   INT,
+    ->     book_loans_BranchID INT,
+    ->     book_loans_CardNo   INT,
+    ->     book_loans_DateOut  DATE,
+    ->     book_loans_DueDate  DATE,
+    ->     FOREIGN KEY (book_loans_BookID) REFERENCES tbl_book(book_BookID),
+    ->     FOREIGN KEY (book_loans_BranchID)
+    ->         REFERENCES tbl_library_branch(library_branch_BranchID),
+    ->     FOREIGN KEY (book_loans_CardNo) REFERENCES tbl_borrower(borrower_CardNo)
+    -> );
+ERROR 1050 (42S01): Table 'tbl_book_loans' already exists
+mysql>
+mysql> -- 3. DATA IMPORT
+mysql> -- PENDING: file names, column order, date format and line endings must be
+mysql> -- checked in the actual CSV files before the import commands are written.
+mysql> -- Load order: publisher, book, book_authors, library_branch,
+mysql> --             borrower, book_copies, book_loans.
+mysql> -- Import the data BEFORE running the sections below.
+mysql>
+mysql> -- 4. ANALYSIS QUERIES
+mysql>
+mysql> -- Q1. Copies of "The Lost Tribe" owned by the Sharpstown branch
+mysql> SELECT COALESCE(SUM(c.book_copies_No_Of_Copies), 0) AS total_copies
+    -> FROM tbl_book_copies AS c
+    -> JOIN tbl_book AS b ON b.book_BookID = c.book_copies_BookID
+    -> JOIN tbl_library_branch AS br
+    ->   ON br.library_branch_BranchID = c.book_copies_BranchID
+    -> WHERE b.book_Title = 'The Lost Tribe'
+    ->   AND br.library_branch_BranchName = 'Sharpstown';
++--------------+
+| total_copies |
++--------------+
+|            5 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- Q2. Copies of "The Lost Tribe" owned by each branch (0 if none)
+mysql> SELECT br.library_branch_BranchName AS branch_name,
+    ->        COALESCE(SUM(t.book_copies_No_Of_Copies), 0) AS total_copies
+    -> FROM tbl_library_branch AS br
+    -> LEFT JOIN (
+    ->     SELECT c.book_copies_BranchID, c.book_copies_No_Of_Copies
+    ->     FROM tbl_book_copies AS c
+    ->     JOIN tbl_book AS b ON b.book_BookID = c.book_copies_BookID
+    ->     WHERE b.book_Title = 'The Lost Tribe'
+    -> ) AS t ON t.book_copies_BranchID = br.library_branch_BranchID
+    -> GROUP BY br.library_branch_BranchID, br.library_branch_BranchName
+    -> ORDER BY br.library_branch_BranchID;
++-------------+--------------+
+| branch_name | total_copies |
++-------------+--------------+
+| Sharpstown  |            5 |
+| Central     |            5 |
+| Saline      |            5 |
+| Ann Arbor   |            5 |
++-------------+--------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Q3. Borrowers who have no books checked out
+mysql> SELECT bw.borrower_BorrowerName AS borrower_name
+    -> FROM tbl_borrower AS bw
+    -> WHERE NOT EXISTS (
+    ->     SELECT 1
+    ->     FROM tbl_book_loans AS l
+    ->     WHERE l.book_loans_CardNo = bw.borrower_CardNo
+    -> );
++---------------+
+| borrower_name |
++---------------+
+| Jane Smith    |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- Q4. Sharpstown loans due on 2018-02-03: title, borrower, address
+mysql> SELECT b.book_Title                AS book_title,
+    ->        bw.borrower_BorrowerName    AS borrower_name,
+    ->        bw.borrower_BorrowerAddress AS borrower_address
+    -> FROM tbl_book_loans AS l
+    -> JOIN tbl_book AS b ON b.book_BookID = l.book_loans_BookID
+    -> JOIN tbl_borrower AS bw ON bw.borrower_CardNo = l.book_loans_CardNo
+    -> JOIN tbl_library_branch AS br
+    ->   ON br.library_branch_BranchID = l.book_loans_BranchID
+    -> WHERE br.library_branch_BranchName = 'Sharpstown'
+    ->   AND l.book_loans_DueDate = '2018-02-03';
++-------------------------------------------------+---------------+--------------------------------------+
+| book_title                                      | borrower_name | borrower_address                     |
++-------------------------------------------------+---------------+--------------------------------------+
+| The Hobbit                                      | Tom Li        | 981 Main Street, Ann Arbor, MI 48104 |
+| Eragon                                          | Tom Li        | 981 Main Street, Ann Arbor, MI 48104 |
+| A Wise Mans Fear                                | Tom Li        | 981 Main Street, Ann Arbor, MI 48104 |
+| Harry Potter and the Philosophers Stone         | Tom Li        | 981 Main Street, Ann Arbor, MI 48104 |
+| Hard Boiled Wonderland and The End of the World | Tom Li        | 981 Main Street, Ann Arbor, MI 48104 |
+| The Hitchhikers Guide to the Galaxy             | Tom Li        | 981 Main Street, Ann Arbor, MI 48104 |
++-------------------------------------------------+---------------+--------------------------------------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Q5. Total books loaned out from each branch (0 if none)
+mysql> SELECT br.library_branch_BranchName AS branch_name,
+    ->        COUNT(l.book_loans_LoansID)  AS total_loans
+    -> FROM tbl_library_branch AS br
+    -> LEFT JOIN tbl_book_loans AS l
+    ->   ON l.book_loans_BranchID = br.library_branch_BranchID
+    -> GROUP BY br.library_branch_BranchID, br.library_branch_BranchName
+    -> ORDER BY total_loans DESC;
++-------------+-------------+
+| branch_name | total_loans |
++-------------+-------------+
+| Ann Arbor   |          20 |
+| Central     |          11 |
+| Sharpstown  |          10 |
+| Saline      |          10 |
++-------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Q6. Borrowers with more than five books checked out
+mysql> SELECT bw.borrower_BorrowerName    AS borrower_name,
+    ->        bw.borrower_BorrowerAddress AS borrower_address,
+    ->        COUNT(l.book_loans_LoansID) AS books_checked_out
+    -> FROM tbl_borrower AS bw
+    -> JOIN tbl_book_loans AS l ON l.book_loans_CardNo = bw.borrower_CardNo
+    -> GROUP BY bw.borrower_CardNo, bw.borrower_BorrowerName,
+    ->          bw.borrower_BorrowerAddress
+    -> HAVING COUNT(l.book_loans_LoansID) > 5
+    -> ORDER BY books_checked_out DESC;
++-----------------+----------------------------------------+-------------------+
+| borrower_name   | borrower_address                       | books_checked_out |
++-----------------+----------------------------------------+-------------------+
+| Tom Li          | 981 Main Street, Ann Arbor, MI 48104   |                14 |
+| Angela Thompson | 2212 Green Avenue, Ann Arbor, MI 48104 |                11 |
+| Michael Horford | 653 Glen Avenue, Ann Arbor, MI 48104   |                 8 |
+| Joe Smith       | 1321 4th Street, New York, NY 10014    |                 7 |
+| Tom Haverford   | 23 75th Street, New York, NY 10014     |                 6 |
++-----------------+----------------------------------------+-------------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Q7. Stephen King books and copies owned by the Central branch
+mysql> -- EXISTS prevents repeated author rows from inflating the total.
+mysql> SELECT b.book_Title AS book_title,
+    ->        SUM(c.book_copies_No_Of_Copies) AS total_copies
+    -> FROM tbl_book AS b
+    -> JOIN tbl_book_copies AS c ON c.book_copies_BookID = b.book_BookID
+    -> JOIN tbl_library_branch AS br
+    ->   ON br.library_branch_BranchID = c.book_copies_BranchID
+    -> WHERE br.library_branch_BranchName = 'Central'
+    ->   AND EXISTS (
+    ->       SELECT 1
+    ->       FROM tbl_book_authors AS a
+    ->       WHERE a.book_authors_BookID = b.book_BookID
+    ->         AND a.book_authors_AuthorName = 'Stephen King'
+    ->   )
+    -> GROUP BY b.book_BookID, b.book_Title;
++----------------+--------------+
+| book_title     | total_copies |
++----------------+--------------+
+| It             |            5 |
+| The Green Mile |            5 |
++----------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 5. VALIDATION
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_librarydb |
++---------------------+
+| tbl_book            |
+| tbl_book_authors    |
+| tbl_book_copies     |
+| tbl_book_loans      |
+| tbl_borrower        |
+| tbl_library_branch  |
+| tbl_publisher       |
++---------------------+
+7 rows in set (0.02 sec)
+
+mysql> DESCRIBE tbl_publisher;
++----------------------------+--------------+------+-----+---------+-------+
+| Field                      | Type         | Null | Key | Default | Extra |
++----------------------------+--------------+------+-----+---------+-------+
+| publisher_PublisherName    | varchar(255) | NO   | PRI | NULL    |       |
+| publisher_PublisherAddress | text         | YES  |     | NULL    |       |
+| publisher_PublisherPhone   | varchar(15)  | YES  |     | NULL    |       |
++----------------------------+--------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_book;
++--------------------+--------------+------+-----+---------+-------+
+| Field              | Type         | Null | Key | Default | Extra |
++--------------------+--------------+------+-----+---------+-------+
+| book_BookID        | int          | NO   | PRI | NULL    |       |
+| book_Title         | varchar(255) | YES  |     | NULL    |       |
+| book_PublisherName | varchar(255) | YES  | MUL | NULL    |       |
++--------------------+--------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_book_authors;
++-------------------------+--------------+------+-----+---------+----------------+
+| Field                   | Type         | Null | Key | Default | Extra          |
++-------------------------+--------------+------+-----+---------+----------------+
+| book_authors_AuthorID   | int          | NO   | PRI | NULL    | auto_increment |
+| book_authors_BookID     | int          | YES  | MUL | NULL    |                |
+| book_authors_AuthorName | varchar(255) | YES  |     | NULL    |                |
++-------------------------+--------------+------+-----+---------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_library_branch;
++------------------------------+--------------+------+-----+---------+----------------+
+| Field                        | Type         | Null | Key | Default | Extra          |
++------------------------------+--------------+------+-----+---------+----------------+
+| library_branch_BranchID      | int          | NO   | PRI | NULL    | auto_increment |
+| library_branch_BranchName    | varchar(255) | YES  |     | NULL    |                |
+| library_branch_BranchAddress | text         | YES  |     | NULL    |                |
++------------------------------+--------------+------+-----+---------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_book_copies;
++--------------------------+------+------+-----+---------+----------------+
+| Field                    | Type | Null | Key | Default | Extra          |
++--------------------------+------+------+-----+---------+----------------+
+| book_copies_CopiesID     | int  | NO   | PRI | NULL    | auto_increment |
+| book_copies_BookID       | int  | YES  | MUL | NULL    |                |
+| book_copies_BranchID     | int  | YES  | MUL | NULL    |                |
+| book_copies_No_Of_Copies | int  | YES  |     | NULL    |                |
++--------------------------+------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_borrower;
++--------------------------+--------------+------+-----+---------+-------+
+| Field                    | Type         | Null | Key | Default | Extra |
++--------------------------+--------------+------+-----+---------+-------+
+| borrower_CardNo          | int          | NO   | PRI | NULL    |       |
+| borrower_BorrowerName    | varchar(255) | YES  |     | NULL    |       |
+| borrower_BorrowerAddress | text         | YES  |     | NULL    |       |
+| borrower_BorrowerPhone   | varchar(15)  | YES  |     | NULL    |       |
++--------------------------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> DESCRIBE tbl_book_loans;
++---------------------+------+------+-----+---------+----------------+
+| Field               | Type | Null | Key | Default | Extra          |
++---------------------+------+------+-----+---------+----------------+
+| book_loans_LoansID  | int  | NO   | PRI | NULL    | auto_increment |
+| book_loans_BookID   | int  | YES  | MUL | NULL    |                |
+| book_loans_BranchID | int  | YES  | MUL | NULL    |                |
+| book_loans_CardNo   | int  | YES  | MUL | NULL    |                |
+| book_loans_DateOut  | date | YES  |     | NULL    |                |
+| book_loans_DueDate  | date | YES  |     | NULL    |                |
++---------------------+------+------+-----+---------+----------------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Primary and foreign keys
+mysql> SELECT TABLE_NAME, COLUMN_NAME, CONSTRAINT_NAME,
+    ->        REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
+    -> FROM information_schema.KEY_COLUMN_USAGE
+    -> WHERE TABLE_SCHEMA = 'LibraryDB'
+    -> ORDER BY TABLE_NAME, CONSTRAINT_NAME;
++--------------------+-------------------------+-------------------------+-----------------------+-------------------------+
+| TABLE_NAME         | COLUMN_NAME             | CONSTRAINT_NAME         | REFERENCED_TABLE_NAME | REFERENCED_COLUMN_NAME  |
++--------------------+-------------------------+-------------------------+-----------------------+-------------------------+
+| tbl_book           | book_BookID             | PRIMARY                 | NULL                  | NULL                    |
+| tbl_book           | book_PublisherName      | tbl_book_ibfk_1         | tbl_publisher         | publisher_PublisherName |
+| tbl_book_authors   | book_authors_AuthorID   | PRIMARY                 | NULL                  | NULL                    |
+| tbl_book_authors   | book_authors_BookID     | tbl_book_authors_ibfk_1 | tbl_book              | book_BookID             |
+| tbl_book_copies    | book_copies_CopiesID    | PRIMARY                 | NULL                  | NULL                    |
+| tbl_book_copies    | book_copies_BookID      | tbl_book_copies_ibfk_1  | tbl_book              | book_BookID             |
+| tbl_book_copies    | book_copies_BranchID    | tbl_book_copies_ibfk_2  | tbl_library_branch    | library_branch_BranchID |
+| tbl_book_loans     | book_loans_LoansID      | PRIMARY                 | NULL                  | NULL                    |
+| tbl_book_loans     | book_loans_BookID       | tbl_book_loans_ibfk_1   | tbl_book              | book_BookID             |
+| tbl_book_loans     | book_loans_BranchID     | tbl_book_loans_ibfk_2   | tbl_library_branch    | library_branch_BranchID |
+| tbl_book_loans     | book_loans_CardNo       | tbl_book_loans_ibfk_3   | tbl_borrower          | borrower_CardNo         |
+| tbl_borrower       | borrower_CardNo         | PRIMARY                 | NULL                  | NULL                    |
+| tbl_library_branch | library_branch_BranchID | PRIMARY                 | NULL                  | NULL                    |
+| tbl_publisher      | publisher_PublisherName | PRIMARY                 | NULL                  | NULL                    |
++--------------------+-------------------------+-------------------------+-----------------------+-------------------------+
+14 rows in set (0.01 sec)
+
+mysql>
+mysql> -- Record counts (compare with the CSV data rows)
+mysql> SELECT 'tbl_publisher' AS table_name, COUNT(*) AS row_count FROM tbl_publisher
+    -> UNION ALL SELECT 'tbl_book', COUNT(*) FROM tbl_book
+    -> UNION ALL SELECT 'tbl_book_authors', COUNT(*) FROM tbl_book_authors
+    -> UNION ALL SELECT 'tbl_library_branch', COUNT(*) FROM tbl_library_branch
+    -> UNION ALL SELECT 'tbl_book_copies', COUNT(*) FROM tbl_book_copies
+    -> UNION ALL SELECT 'tbl_borrower', COUNT(*) FROM tbl_borrower
+    -> UNION ALL SELECT 'tbl_book_loans', COUNT(*) FROM tbl_book_loans;
++--------------------+-----------+
+| table_name         | row_count |
++--------------------+-----------+
+| tbl_publisher      |        16 |
+| tbl_book           |        20 |
+| tbl_book_authors   |        20 |
+| tbl_library_branch |         4 |
+| tbl_book_copies    |        80 |
+| tbl_borrower       |         8 |
+| tbl_book_loans     |        51 |
++--------------------+-----------+
+7 rows in set (0.01 sec)
+
+mysql>
+mysql> -- Rows with a missing link (foreign keys allow NULL); expected to be none
+mysql> SELECT * FROM tbl_book WHERE book_PublisherName IS NULL;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM tbl_book_authors WHERE book_authors_BookID IS NULL;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM tbl_book_copies
+    -> WHERE book_copies_BookID IS NULL OR book_copies_BranchID IS NULL;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM tbl_book_loans
+    -> WHERE book_loans_BookID IS NULL OR book_loans_BranchID IS NULL
+    ->    OR book_loans_CardNo IS NULL;
+Empty set (0.00 sec)
+
+mysql>
+
+
+
+
+
+
+
+
+
+
